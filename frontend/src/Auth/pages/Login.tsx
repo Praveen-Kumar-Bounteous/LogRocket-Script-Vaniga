@@ -16,10 +16,34 @@ export default function Login() {
   const onSubmit = async (data: any) => {
     try {
       const response = await loginAPI(data);
-      setUser(response.data.data);
+      const user = response.data.data;
+      setUser(user);
+
+      //  LOGROCKET: Identify the user right after successful login
+      window.LogRocket && window.LogRocket.identify(user.id, {
+        name: user.name,
+        email: user.email,
+        role: user.role,
+      }) 
+
+      // LOGROCKET: Track the login event
+      window.LogRocket && window.LogRocket.track('user_logged_in', {
+        userId: user.id,
+        name: user.name,
+        email: user.email,
+      })
       toast.success(`Welcome back, ${response.data.data.name}!`);
       navigate("/");
     } catch (error: any) {
+
+      //  LOGROCKET: Capture the login failure as an Issue in LogRocket dashboard
+      window.LogRocket && window.LogRocket.captureException(error, {
+        extra: {
+          context: 'login_failed',
+          message: error.response?.data?.message || 'Invalid credentials'
+        }
+      })
+
       toast.error(error.response?.data?.message || "Invalid credentials");
     }
   };

@@ -107,7 +107,7 @@ export default function CheckoutPage() {
                 <Input placeholder="City *" onChange={e => setAddress({...address, city: e.target.value})} />
                 <Input placeholder="State *" onChange={e => setAddress({...address, state: e.target.value})} />
                 <Input placeholder="Zip Code *" onChange={e => setAddress({...address, zip: e.target.value})} />
-                <Input placeholder="Phone Number *" onChange={e => setAddress({...address, phone: e.target.value})} />
+                <Input data-private placeholder="Phone Number *" onChange={e => setAddress({...address, phone: e.target.value})} />
               </div>
               <Textarea placeholder="Order Notes (Optional)" className="rounded-xl" onChange={e => setAddress({...address, customMessage: e.target.value})} />
             </div>

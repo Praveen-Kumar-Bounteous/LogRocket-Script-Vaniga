@@ -8,6 +8,8 @@ import { persistQueryClient } from '@tanstack/react-query-persist-client';
 import { createSyncStoragePersister } from '@tanstack/query-sync-storage-persister';
 import ScrollToTop from './Layout/ScrollToTop.tsx'
 
+
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
